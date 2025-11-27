@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tesseract 4D • Interaktif</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="cv"></canvas>
+    <div class="hud" id="hud">
+      <div class="title">
+        <h1>Tesseract 4D – Rotasi & Proyeksi</h1>
+        <small>Gerakkan dengan mouse / slider</small>
+      </div>
+      <div class="grid">
+        <div class="row"><label>Rotasi XY</label><div class="val" id="v_xy">0.00</div></div>
+        <input type="range" min="-3.1416" max="3.1416" step="0.001" id="s_xy" />
+        <div></div>
+
+        <div class="row"><label>Rotasi XZ</label><div class="val" id="v_xz">0.00</div></div>
+        <input type="range" min="-3.1416" max="3.1416" step="0.001" id="s_xz" />
+        <div></div>
+
+        <div class="row"><label>Rotasi YZ</label><div class="val" id="v_yz">0.00</div></div>
+        <input type="range" min="-3.1416" max="3.1416" step="0.001" id="s_yz" />
+        <div></div>
+
+        <div class="row"><label>Rotasi XW</label><div class="val" id="v_xw">0.00</div></div>
+        <input type="range" min="-3.1416" max="3.1416" step="0.001" id="s_xw" />
+        <div></div>
+
+        <div class="row"><label>Rotasi YW</label><div class="val" id="v_yw">0.00</div></div>
+        <input type="range" min="-3.1416" max="3.1416" step="0.001" id="s_yw" />
+        <div></div>
+
+        <div class="row"><label>Rotasi ZW</label><div class="val" id="v_zw">0.00</div></div>
+        <input type="range" min="-3.1416" max="3.1416" step="0.001" id="s_zw" />
+        <div></div>
+      </div>
+
+      <div class="row">
+        <label>Jarak perspektif 4D (d<sub>4</sub>)</label>
+        <input type="range" min="2" max="8" step="0.01" id="s_d4" />
+      </div>
+      <div class="row">
+        <label>Jarak perspektif 3D (d<sub>3</sub>)</label>
+        <input type="range" min="2" max="8" step="0.01" id="s_d3" />
+      </div>
+
+      <div class="row">
+        <label>Auto-rotate (kecepatan)</label>
+        <input type="range" min="0" max="2" step="0.001" id="s_auto" />
+      </div>
+
+      <div class="btns">
+        <button id="btnPlay">⏸️ Pause</button>
+        <button id="btnReset">🔄 Reset</button>
+        <button id="btnToggleHUD">🧰 Toggle Panel</button>
+      </div>
+
+      <div class="tips">
+        Drag mouse: putar <span class="kbd">XZ</span>/<span class="kbd">YZ</span> · Tahan <span class="kbd">Shift</span>: putar <span class="kbd">XW</span>/<span class="kbd">YW</span> · Tahan <span class="kbd">Alt</span>: putar <span class="kbd">ZW</span>.<br>
+        Scroll: ubah d<sub>3</sub>.  Warna/ketebalan garis mencerminkan kedalaman (z) & posisi di sumbu w.
+      </div>
+    </div>
+    <div class="footer">Made with ♥ Fatkhurrochman</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
